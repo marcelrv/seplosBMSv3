@@ -66,11 +66,16 @@ The documents do not show a request or response frame for this. The addresses be
 
 ## Status bytes
 
-The names follow the [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md), which matches the bit names in [PIC](pic.md). The [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) differs in three places, so treat these as uncertain:
+The names follow the [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md), which mostly matches the bit names in [PIC](pic.md). The [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) differs in three places, so treat these as uncertain:
 
 - Current event 2, bit 1: reserved in V0.1.
 - Residual capacity, bit 6: reserved in V0.1.
 - Equalization state: V0.1 points this byte to its table TB08 (low SOC alarm, intermittent charge, external switch control, static standby and sleep mode, history data recording, under SOC protect, active and passive limited current).
+
+[PIC](pic.md#uncertain-entries) also differs in two places:
+
+- Current event 2, bit 6: "-" (reserved) here, "zero point uncalibrated" in PIC (0x126E).
+- Residual capacity, bit 6: "gyro lockout" here, reserved in PIC (0x1276).
 
 | **bit** | **System state** | **Voltage event**             | **Cell temperature event**       | **Env. and power temp. event** |
 |---------|------------------|-------------------------------|----------------------------------|--------------------------------|

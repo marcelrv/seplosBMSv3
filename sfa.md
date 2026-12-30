@@ -97,5 +97,6 @@ These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%2
 | 1419           | heat dissipation turned on | V0.1: reserved. V0.3: cooling (fan)                                |
 | 141A           | CapLeds idle display       | V0.1: reserved. V0.3 agrees with this page                         |
 | 141B-141E      | reservation                | V0.1: reserved. V0.3: SNMP module, Wi-Fi module, DHCP, gyro module |
+| 1429           | inverse current protection | V0.1: reserved. V0.3: reverse-connection protection                |
 
 V0.3 says the SNMP, Wi-Fi and gyro functions were added for X02 and X03 boards.

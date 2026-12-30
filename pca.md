@@ -12,6 +12,8 @@ Protocol control: inverter protocol selection (called PCT, "PCS control", in the
 | 5        | 1822           | 协议版本                  | Protocol version              | 2        | 68            | -        | -         | 0           | R       | ASCII        |
 | 6        | 1823           | 逆变器协议预取               | Inverter protocol pre-switch  | 2        | 70            | -        | 1         | 0           | R/W     | UINT16       |
 
+The function of 0x1823 is not documented, and the sources name it differently: "pre-switch" in the V0.1 PDF, "pre-fetch" (the meaning of the Chinese label) in the V0.3 translation. Do not write it without knowing what it does.
+
 ## Protocol type (0x1800)
 
 The protocol numbers are probably those of the [PCT table](spa.md#pct-table). The sources do not agree on which byte of the register holds the number:

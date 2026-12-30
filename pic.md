@@ -156,7 +156,7 @@ These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%2
 
 | **rtuAddress** | **this page**                              | **protocol documents**                                                        |
 |----------------|--------------------------------------------|-------------------------------------------------------------------------------|
-| 1269           | inverse current protection                 | V0.1: reserved. V0.3 agrees with this page                                    |
+| 1269           | inverse current protection                 | V0.1: reserved. V0.3: reverse-connection protection                           |
 | 126E           | zero point uncalibrated                    | V0.1 and V0.3: reserved                                                       |
 | 1276           | reservation                                | V0.1: reserved. V0.3: gyro lockout                                            |
 | 127B           | temp. regulate FET on                      | V0.1: heating on. V0.3: temperature regulation (heating) on                   |
