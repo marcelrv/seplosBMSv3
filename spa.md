@@ -4,6 +4,8 @@
 Settings
 
 
+Some entries differ from the protocol documents, see [Uncertain entries](#uncertain-entries).
+
 | **"ID"** | **rtuAddress** | **description zh-CN** | **description en-US**                       | **byte** | **value** | **Index** | **unit** | **scale** | **hasSign** | **isDisplay** | **datatype**     | **attribute** |
 |----------|----------------|-----------------------|---------------------------------------------|----------|-----------|-----------|----------|-----------|-------------|---------------|------------------|---------------|
 | 1        | 1300           | 电芯温度数目                | Ntc number                                  | 2        | 0         | 0         | num      | 1         | 0           | 1             | IntParameterInfo | Normal        |
@@ -135,3 +137,16 @@ Protocol selection options related to register 0x1368 pcs protocol
 | 13       | XZH(LCD02)_485   | 鑫智恒(LCD) |
 | 14       | GudE_485         | 固德       |
 | 15       | NPP-IMB_485      | 视源       |
+
+## Uncertain entries
+
+These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) or the newer [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md). Parts of this repository come from measurements, and the documents contain errors too, so check against your own BMS. The table above has not been changed.
+
+| **rtuAddress**         | **this page**                                    | **protocol documents**                                                |
+|------------------------|--------------------------------------------------|-----------------------------------------------------------------------|
+| 132F-134E              | temperatures in ℃, scale 0.1                     | raw value is in 0.1 K: ℃ = (raw - 2731) / 10                          |
+| 1314                   | diff pressure protection recovery                | V0.1: secondary charge current protection. V0.3 agrees with this page |
+| 1326, 132A, 1366, 1367 | hasSign 0                                        | V0.3: INT16 (signed); its example for 1367 is -80 A                   |
+| 132E                   | scale 0.1 s                                      | V0.1: unit s. V0.3 agrees with this page                              |
+| 1360, 1362             | mΩ, scale 1                                      | V0.1: mΩ. V0.3: scale 0.1 mΩ                                          |
+| 1368, 1369             | PCS protocol, current detector correction factor | V0.1 and V0.3: not listed                                             |

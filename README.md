@@ -24,9 +24,10 @@ speed: 19200 8N1
 | [SPA](spa.md)   | 0x1300 | 106    | 0x6A     | registers  | System Parameters A: Settings                               |
 | [SFA](sfa.md)   | 0x1400 | 80     | 0x50     | bits/coils | System Function A: Overall alarms                           |
 | [SCA](sca.md)   | 0x150D | 13     | 0x0D     | registers  | System Control A: FET and onther status & setting           |
-| HIA             | 0x1600 | 39     | 0x27     | registers  | History Info                                                |
-| VIA             | 0x1700 | 51     | 0x33     | registers  | Version info A: Manufacturer, product and serialnumber info |
-| PCA             | 0x1800 | 19     | 0x23     | registers  | Protocol control                                            |
+| [HIA](hia.md)   | 0x1600 | 40     | 0x28     | registers  | History Info                                                |
+| [VIA](via.md)   | 0x1700 | 51     | 0x33     | registers  | Version info A: Manufacturer, product and serialnumber info |
+| [PCA](pca.md)   | 0x1800 | 36     | 0x24     | registers  | Protocol control                                            |
+| [SPB](spb.md)   | 0x1900 | 118    | 0x76     | registers  | Network and gyroscope settings (X02/X03, unverified)        |
 
 
 ## Request made by Seplos software and example response

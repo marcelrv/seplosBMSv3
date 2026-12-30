@@ -2,6 +2,8 @@
 
 Alarms
 
+Some entries differ from the protocol documents, see [Uncertain entries](#uncertain-entries).
+
 | **"ID"** | **rtuAddress** | **description zh-CN** | **description en-US**                       | **bit** | **bitIndex** | **byteIndex** | **isDisplay** | **datatype**        |
 |----------|----------------|-----------------------|---------------------------------------------|---------|--------------|---------------|---------------|---------------------|
 | 1        | 1400           | 单体高压告警                | Cell high voltage alarm                     | 1       | 0            | 0             | 1             | SwitchParameterInfo |
@@ -84,3 +86,17 @@ Alarms
 | 78       | 144D           | 断线                    | Cell break                                  | 1       | 5            | 9             | 1             | SwitchParameterInfo |
 | 79       | 144E           | 按键失效                  | Key failure                                 | 1       | 6            | 9             | 1             | SwitchParameterInfo |
 | 80       | 144F           | 保留                    | Reservation                                 | 1       | 7            | 9             | 0             | SwitchParameterInfo |
+
+## Uncertain entries
+
+These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) or the newer [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md). Parts of this repository come from measurements, and the documents contain errors too, so check against your own BMS. The table above has not been changed.
+
+| **rtuAddress** | **this page**              | **protocol documents**                                             |
+|----------------|----------------------------|--------------------------------------------------------------------|
+| 1418           | forced output              | V0.1: forced output. V0.3: Bluetooth module                        |
+| 1419           | heat dissipation turned on | V0.1: reserved. V0.3: cooling (fan)                                |
+| 141A           | CapLeds idle display       | V0.1: reserved. V0.3 agrees with this page                         |
+| 141B-141E      | reservation                | V0.1: reserved. V0.3: SNMP module, Wi-Fi module, DHCP, gyro module |
+| 1429           | inverse current protection | V0.1: reserved. V0.3: reverse-connection protection                |
+
+V0.3 says the SNMP, Wi-Fi and gyro functions were added for X02 and X03 boards.

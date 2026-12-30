@@ -3,6 +3,8 @@
 Cell voltage and temperatures
 
 
+Some entries differ from the protocol documents, see [Uncertain entries](#uncertain-entries).
+
 | **"ID"** | **rtuAddress** | **description zh-CN** | **description en-US** | **byte** | **byteIndex** | **unit** | **scale** | **hasSign** | **isDisplay** | **datatype** | **inHistory** |
 |----------|----------------|-----------------------|-----------------------|----------|---------------|----------|-----------|-------------|---------------|--------------|---------------|
 | 1        | 1100           | 电芯01                  | Cell01                | 2        | 0             | V        | 0.001     | 0           | 1             | CellInfo     | 1             |
@@ -31,3 +33,12 @@ Cell voltage and temperatures
 | 24       | 1117           | 电池温度8                 | Cell temperature 8    | 2        | 46            | ℃        | 0.1       | 0           | 0             | OtherInfo    | 1             |
 | 25       | 1118           | 环境温度                  | Ambient temperature   | 2        | 48            | ℃        | 0.1       | 0           | 1             | OtherInfo    | 1             |
 | 26       | 1119           | 功率温度                  | Power temperature     | 2        | 50            | ℃        | 0.1       | 0           | 1             | OtherInfo    | 1             |
+
+## Uncertain entries
+
+These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) or the newer [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md). Parts of this repository come from measurements, and the documents contain errors too, so check against your own BMS. The table above has not been changed.
+
+| **rtuAddress** | **this page**        | **protocol documents**                       |
+|----------------|----------------------|----------------------------------------------|
+| 1110-1119      | ℃, scale 0.1         | raw value is in 0.1 K: ℃ = (raw - 2731) / 10 |
+| 1114-1117      | cell temperature 5-8 | V0.1 and V0.3: reserved                      |

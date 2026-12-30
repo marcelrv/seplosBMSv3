@@ -1,6 +1,8 @@
 # PIC table
 Cell & other Alarms
 
+Some entries differ from the protocol documents, see [Uncertain entries](#uncertain-entries).
+
 | **"ID"** | **rtuAddress** | **description zh-CN** | **description en-US**                       | **bit** | **bitIndex** | **byteIndex** | **linkAddress** | **isDisplay** | **datatype**      | **attribute** | **inHistory** |
 |----------|----------------|-----------------------|---------------------------------------------|---------|--------------|---------------|-----------------|---------------|-------------------|---------------|---------------|
 | 1        | 1200           | 电芯01电压低               | Cells voltage 01 low alarm state            | 1       | 0            | 0             | 1100            | 0             | CellStatus        | Under         | 0             |
@@ -147,3 +149,15 @@ Cell & other Alarms
 | 142      | 128D           | 断线失效                  | Break line failure                          | 1       | 5            | 17            | 128D            | 0             | OtherStatusInfo   | Protect       | 1             |
 | 143      | 128E           | 按键失效                  | Key failure                                 | 1       | 6            | 17            | 128E            | 0             | OtherStatusInfo   | Protect       | 1             |
 | 144      | 128F           | 气溶胶报警                 | Aerosol alarm                               | 1       | 7            | 17            | 128F            | 1             | OtherStatusInfo   | Protect       | 1             |
+
+## Uncertain entries
+
+These entries differ between this page and the [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) or the newer [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md). Parts of this repository come from measurements, and the documents contain errors too, so check against your own BMS. The table above has not been changed.
+
+| **rtuAddress** | **this page**                              | **protocol documents**                                                        |
+|----------------|--------------------------------------------|-------------------------------------------------------------------------------|
+| 1269           | inverse current protection                 | V0.1: reserved. V0.3: reverse-connection protection                           |
+| 126E           | zero point uncalibrated                    | V0.1 and V0.3: reserved                                                       |
+| 1276           | reservation                                | V0.1: reserved. V0.3: gyro lockout                                            |
+| 127B           | temp. regulate FET on                      | V0.1: heating on. V0.3: temperature regulation (heating) on                   |
+| 1280-1284      | equalization states and cell failure alarm | V0.1 lists other names for this byte (table TB08). V0.3 agrees with this page |
