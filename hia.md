@@ -59,14 +59,18 @@ The documents do not show a request or response frame for this. The addresses be
 | 37       | 1626           | 环境温度                  | Environment temperature                      | 2        | 76            | ℃        | 0.1       | 0           | R       | UINT16       |
 | 38       | 1627           | 功率温度                  | Power temperature                            | 2        | 78            | ℃        | 0.1       | 0           | R       | UINT16       |
 
-- Temperatures are in Kelvin, in steps of 0.1 K: ℃ = raw × 0.1 - 273.1.
+- Temperatures are in Kelvin, in steps of 0.1 K: ℃ = (raw - 2731) / 10.
 - The word order of the UINT32 at 0x1600 is not documented.
 - The date is 8 bytes: year (low byte, then high byte), month, day, hour, minute, second, reserved.
 - Registers 0x1606 to 0x160A each hold two status bytes. They are listed in the order of the protocol document; which one is the high byte has not been verified.
 
 ## Status bytes
 
-The protocol document calls the "Equalization state" table below "battery state codes" (TB08). The equalization bits in [PIC](pic.md) (0x1280) have different names, and which of the two applies to this byte has not been verified.
+The names follow the [V0.3 translation](https://github.com/syssi/esphome-seplos-bms/blob/main/docs/XZH%20BMS%20Modbus-RTU%20Protocol%20V0.3.md), which matches the bit names in [PIC](pic.md). The [V0.1 protocol PDF](docu/BMS3.0%20Modbus-RTU%20Protocol.pdf) differs in three places, so treat these as uncertain:
+
+- Current event 2, bit 1: reserved in V0.1.
+- Residual capacity, bit 6: reserved in V0.1.
+- Equalization state: V0.1 points this byte to its table TB08 (low SOC alarm, intermittent charge, external switch control, static standby and sleep mode, history data recording, under SOC protect, active and passive limited current).
 
 | **bit** | **System state** | **Voltage event**             | **Cell temperature event**       | **Env. and power temp. event** |
 |---------|------------------|-------------------------------|----------------------------------|--------------------------------|
@@ -79,27 +83,27 @@ The protocol document calls the "Equalization state" table below "battery state 
 | 6       | -                | Pack low voltage alarm        | Discharge low temp. alarm        | Cell temp. low heating         |
 | 7       | -                | Pack under voltage protection | Discharge under temp. protection | -                              |
 
-| **bit** | **Current event 1**                            | **Current event 2**       | **Residual capacity** |
-|---------|------------------------------------------------|---------------------------|-----------------------|
-| 0       | Charge current alarm                           | Output short latch up     | -                     |
-| 1       | Charge over current protection                 | -                         | -                     |
-| 2       | Charge second level current protection         | Second charge latch up    | SOC alarm             |
-| 3       | Discharge current alarm                        | Second discharge latch up | SOC protection        |
-| 4       | Discharge over current protection              | -                         | Cell diff alarm       |
-| 5       | Discharge second level over current protection | -                         | -                     |
-| 6       | Output short circuit protection                | -                         | -                     |
-| 7       | -                                              | -                         | -                     |
+| **bit** | **Current event 1**                            | **Current event 2**           | **Residual capacity** |
+|---------|------------------------------------------------|-------------------------------|-----------------------|
+| 0       | Charge current alarm                           | Output short latch up         | -                     |
+| 1       | Charge over current protection                 | Reverse connection protection | -                     |
+| 2       | Charge second level current protection         | Second charge latch up        | SOC alarm             |
+| 3       | Discharge current alarm                        | Second discharge latch up     | SOC protection        |
+| 4       | Discharge over current protection              | -                             | Cell diff alarm       |
+| 5       | Discharge second level over current protection | -                             | -                     |
+| 6       | Output short circuit protection                | -                             | Gyro lockout          |
+| 7       | -                                              | -                             | -                     |
 
-| **bit** | **FET event**           | **Equalization state**        | **Hard fault**          |
-|---------|-------------------------|-------------------------------|-------------------------|
-| 0       | Discharge FET on        | Low SOC alarm                 | NTC fault               |
-| 1       | Charge FET on           | Intermittent charge           | AFE fault               |
-| 2       | Current limiting FET on | External switch control       | Charge mosfets fault    |
-| 3       | Heating on              | Static standby and sleep mode | Discharge mosfets fault |
-| 4       | -                       | History data recording        | Cell fault              |
-| 5       | -                       | Under SOC protect             | Break line fault        |
-| 6       | -                       | Active limited current        | Key fault               |
-| 7       | -                       | Passive limited current       | Aerosol alarm           |
+| **bit** | **FET event**           | **Equalization state**             | **Hard fault**          |
+|---------|-------------------------|------------------------------------|-------------------------|
+| 0       | Discharge FET on        | Balancing module on                | NTC fault               |
+| 1       | Charge FET on           | Static balancing indication        | AFE fault               |
+| 2       | Current limiting FET on | Static balancing timeout           | Charge mosfets fault    |
+| 3       | Heating on              | Balancing inhibited by temperature | Discharge mosfets fault |
+| 4       | -                       | Cell failure alarm                 | Cell fault              |
+| 5       | -                       | -                                  | Break line fault        |
+| 6       | -                       | -                                  | Key fault               |
+| 7       | -                       | -                                  | Aerosol alarm           |
 
 ## Sources
 
