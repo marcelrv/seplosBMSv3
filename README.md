@@ -27,6 +27,7 @@ speed: 19200 8N1
 | [HIA](hia.md)   | 0x1600 | 40     | 0x28     | registers  | History Info                                                |
 | [VIA](via.md)   | 0x1700 | 51     | 0x33     | registers  | Version info A: Manufacturer, product and serialnumber info |
 | [PCA](pca.md)   | 0x1800 | 36     | 0x24     | registers  | Protocol control                                            |
+| [SPB](spb.md)   | 0x1900 | 118    | 0x76     | registers  | Network and gyroscope settings (X02/X03, unverified)        |
 
 
 ## Request made by Seplos software and example response
